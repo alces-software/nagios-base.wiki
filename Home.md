@@ -8,7 +8,7 @@ Log in to the controller.
 
 Download the config file for the installer.
 
-    curl https://raw.githubusercontent.com/alces-software/nagios-base/master/install/nagios_install.cfg
+    curl -O https://raw.githubusercontent.com/alces-software/nagios-base/master/install/nagios_install.cfg
 
 Run the following command to download and run the installation script. It requires root privileges to run.
 
