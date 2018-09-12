@@ -10,7 +10,7 @@ Download the config file for the installer.
 
     curl -O https://raw.githubusercontent.com/alces-software/nagios-base/master/install/nagios_install.cfg
 
-Run the following command to download and run the installation script. It requires root privileges to run.
+Download and run the installation script.
 
     curl https://raw.githubusercontent.com/alces-software/nagios-base/master/install/install_nrds.sh | /bin/bash
 
