@@ -2,6 +2,18 @@ Welcome to the nagios-base wiki!
 
 ## Installation
 
+### Prerequisites
+
+Install free-ipmi tool:
+
+    yum --disablerepo epel -y install freeipmi
+
+Create Nagios Spool Directory
+
+    mkdir /var/spool/nagios
+
+### Install Cluster Repositories
+
 Before proceeding, ensure that the Configuration for the cluster that will be monitored is correctly set. Refer to for the [nagios-config wiki](https://github.com/alces-software/nagios-configs/wiki) instructions on how to do this.
 
 Log in to the controller.
@@ -17,6 +29,8 @@ Download and run the installation script.
     curl https://raw.githubusercontent.com/alces-software/nagios-base/master/install/install_nrds.sh | /bin/bash
 
 Cloning of the Nagios-base repository and the Nagios Configs branch will now commence.
+
+### Synchronizing Plugins and Checks
 
 Now, the correct content must be synced.
 
