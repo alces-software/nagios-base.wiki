@@ -8,6 +8,15 @@ Install free-ipmi tool:
 
     yum --disablerepo epel -y install freeipmi
 
+Enter username and password:
+
+    vim /etc/freeipmi/freeipmi.conf
+
+Add to the config file:
+
+    username <username>
+    password <password>
+
 Create Nagios Spool Directory
 
     mkdir /var/spool/nagios
@@ -49,3 +58,7 @@ Save and close the file.
 Run sync_all.sh
 
     ./sync_all.sh
+
+### Copy cron jobs in to place
+
+    cp 
