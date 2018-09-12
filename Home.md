@@ -61,4 +61,4 @@ Run sync_all.sh
 
 ### Copy cron jobs in to place
 
-    cp 
+    cp /usr/local/nagios-base/cron-jobs/alces-ipmi-check /etc/cron.hourly
