@@ -2,6 +2,8 @@ Welcome to the nagios-base wiki!
 
 ## Installation
 
+Before proceeding, ensure that the Configuration for the cluster that will be monitored is correctly set. Refer to for the [nagios-config wiki](https://github.com/alces-software/nagios-configs/wiki) instructions on how to do this.
+
 Log in to the controller.
 
     ssh <cluster>
@@ -15,3 +17,21 @@ Download and run the installation script.
     curl https://raw.githubusercontent.com/alces-software/nagios-base/master/install/install_nrds.sh | /bin/bash
 
 Cloning of the Nagios-base repository and the Nagios Configs branch will now commence.
+
+Now, the correct content must be synced.
+
+Prepare a file named:
+
+    touch cluster_monitoring_profile.cfg
+
+This should contain entries in the following format:
+
+hostname:profile, such that hostname is the first string preceding the first . in the cluster entries FQDN and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
+
+    controller:controller
+
+Save and close the file.
+
+Run sync_all.sh
+
+    ./sync_all.sh
