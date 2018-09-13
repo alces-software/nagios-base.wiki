@@ -6,7 +6,7 @@ The image illustrates the organisation of Nagios Deployment Architecture
 
 Purple dashed lines represent the ability to
 * pull down changes to a local git repository from github 
-*push changes to a github repository from a local repo installed in a controller.
+* push changes to a github repository from a local repo installed in a controller.
 
 Red dashed lines represent rsync actions, moving Nagios files and directories from the local Nagios repository on the controller, to a target directory on any of the file systems on a given cluster.
 
