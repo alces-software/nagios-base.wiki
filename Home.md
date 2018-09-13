@@ -1,5 +1,11 @@
 Welcome to the nagios-base wiki!
 
+### Overview
+
+The image illustrates the organisation of Nagios Deployment Architecture
+
+![Nagios Deployment Architecture](https://raw.githubusercontent.com/alces-software/nagios-base/master/Nagios%20Architecture.png)
+
 ## Installation
 
 ### Prerequisites
