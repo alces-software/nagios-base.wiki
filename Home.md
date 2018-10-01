@@ -41,7 +41,7 @@ Log in to the controller.
 
     ssh <cluster>
 
-Download the config file for the installer.
+Download the config file used by the installation script.
 
     curl -O https://raw.githubusercontent.com/alces-software/nagios-base/master/install/nagios_install.cfg
 
