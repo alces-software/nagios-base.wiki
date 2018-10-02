@@ -57,7 +57,7 @@ Now, the correct content must be synced.
 
 Change directory to the installation directory.
 
-# cd /opt/alces/nagios-base/install/
+cd /opt/alces/nagios-base/install/
 
 Open the file
 
