@@ -55,15 +55,21 @@ Cloning of the Nagios-base repository and the Nagios Configs branch will now com
 
 Now, the correct content must be synced.
 
-Prepare a file named:
+Change directory to the installation directory.
 
-    touch cluster_monitoring_profile.cfg
+# cd /opt/alces/nagios-base/install/
 
-This should contain entries in the following format:
+Open the file
 
-hostname:profile, such that hostname is the first string preceding the first . in the cluster entries FQDN and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
+    cluster_monitoring_profile.cfg
+
+The general format of an entry is: hostname:profile, such that hostname is the first string preceding the first . in the cluster member's FQDN and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
 
     controller:controller
+
+While a compute node with the FQDN: node001.pri.viking.alces.network will have the entry: 
+
+    node001:nodes
 
 Save and close the file.
 
