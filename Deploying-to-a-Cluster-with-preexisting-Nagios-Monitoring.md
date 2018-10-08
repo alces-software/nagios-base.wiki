@@ -1,4 +1,4 @@
-This guide illustrates how to deploy to a Cluster that already has Nagios plugins deployed on to it in some form.
+This guide illustrates a method of deploying Nagios monitoring clients to a Cluster that already has Nagios plugins deployed on to it in some form.
 
 ## Preparation
 
