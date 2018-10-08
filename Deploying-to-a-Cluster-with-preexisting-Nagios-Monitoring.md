@@ -64,7 +64,7 @@ Cloning of the Nagios-base repository and the Nagios Configs branch will now com
 
 Run the following command:
 
-    nodeattr -r <gender> > cluster_monitoring_profile.cfg
+    nodeattr -n <gender> > cluster_monitoring_profile.cfg
 
 This lists the names of the hosts that files will be pushed to from the controller:
 
