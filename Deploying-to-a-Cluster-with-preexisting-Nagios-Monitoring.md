@@ -46,13 +46,15 @@ The config files are in two conceptual parts:
 
 1) Metadata
 
-The syntax of the metadata is of the form DIRECTIVE="<value>"
+The syntax of the metadata is as follows:
+
+    DIRECTIVE="<value>"
 
 2) Plugins 
 
-The syntax of this section is as follows:
+    The syntax of this section is as follows:
 
-command[<service_description>]=<full path of the check> <arguments to the check>
+    command[<service_description>]=<full path of the check> <arguments to the check>
 
 The <service_description> corresponds to the service_description field of the object that represents the host or service being monitored as defined on the server side.
 
