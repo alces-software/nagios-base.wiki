@@ -22,7 +22,7 @@ Obtain a directory listening to observe the config files present:
 
 Log in to the Nagios Web UI. In the menu on the left pane, select **Host Groups**
 
-Select the appropriate Cluster by clicking on the hyperlink: <cluster> cluster (NOT (<cluster>)). This will display a table containing the hosts and the services that are monitored on them. Use this as a guide to select the correct services that must be present in each nrds.cfg file.
+Select the appropriate Cluster by clicking on the hyperlink: <cluster> cluster (NOT (`<cluster>`)). This will display a table containing the hosts and the services that are monitored on them. Use this as a guide to select the correct services that must be present in each nrds.cfg file.
 
 The following is an approximate guide for the types of "profile that correspond to each machine", it is not absolute and may require some confirmation. They do however, provide a good starting point.
 
