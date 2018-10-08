@@ -76,7 +76,7 @@ example:
 
 To create the mapping of nodes to the nodes.nrds.cfg
 
-   sed -i 's|\(node.*\)|\1:nodes|g'
+    sed -i 's|\(node.*\)|\1:nodes|g'
 
 To create the mapping of infra02 to the slurmaster.nrds.cfg
 
