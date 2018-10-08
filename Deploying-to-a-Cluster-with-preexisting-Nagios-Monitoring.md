@@ -48,3 +48,14 @@ Then, search for this host in the Nagios Web UI and ensure that the services tha
 
 Repeat this for each profile.
 
+## Download and Install Nagios Repos on a Cluster Controller
+
+Download the config file used by the installation script.
+
+    curl -O https://raw.githubusercontent.com/alces-software/nagios-base/master/install/nagios_install.cfg
+
+Download and run the installation script.
+
+    curl https://raw.githubusercontent.com/alces-software/nagios-base/master/install/install_nrds.sh | /bin/bash
+
+Cloning of the Nagios-base repository and the Nagios Configs branch will now commence.
