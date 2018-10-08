@@ -52,7 +52,7 @@ The syntax of the metadata is as follows:
 
 2) Plugins 
 
-    The syntax of this section is as follows:
+The syntax of this section is as follows:
 
     command[<service_description>]=<full path of the check> <arguments to the check>
 
