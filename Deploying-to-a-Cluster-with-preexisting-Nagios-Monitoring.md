@@ -98,17 +98,17 @@ This lists the names of the hosts that files will be pushed to from the controll
 
 Use the following command to create the mapping:
 
-    sed -i 's|\(.<host>*\)|\1:<profile>|g' cluster_monitoring_profile.cfg
+    sed -i 's|\(<host>.*\)|\1:<profile>|g' cluster_monitoring_profile.cfg
 
 example:
 
 To create the mapping of nodes to the nodes.nrds.cfg
 
-    sed -i 's|\(node.*\)|\1:nodes|g'
+    sed -i 's|\(node.*\)|\1:nodes|g' cluster_monitoring_profile.cfg
 
 To create the mapping of infra02 to the slurmaster.nrds.cfg
 
-    sed -i 's|\(infra02\)|\1:slurmaster|g'
+    sed -i 's|\(infra02\)|\1:slurmaster|g' cluster_monitoring_profile.cfg
 
 ### Stop Existing Notifications on all Cluster members
 
