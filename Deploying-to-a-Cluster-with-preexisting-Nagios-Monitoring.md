@@ -4,7 +4,7 @@ This guide illustrates how to deploy to a Cluster that already has Nagios plugin
 
 ### Correctly set the configuration files in the Nagios-Config Repository
 
-Clone the Nagios-Config Repository
+Clone the Nagios-Config Repository:
 
   git clone https://github.com/alces-software/nagios-configs.git
 
