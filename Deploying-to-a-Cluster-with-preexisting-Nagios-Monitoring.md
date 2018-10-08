@@ -82,6 +82,12 @@ To create the mapping of infra02 to the slurmaster.nrds.cfg
 
     sed -i 's|\(infra02\)|\1:slurmaster|g'
 
+### Stop Existing Notifications on all Cluster members
+
+This simplifies incoming data from the monitored hosts and services.
+
+    pdsh -A 'crontab -u nagios -r'
+    
 ### Synchronizing Plugins and Checks
 
 ### Distribute Nagios Monitors over the cluster.
