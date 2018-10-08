@@ -60,28 +60,31 @@ Download and run the installation script.
 
 Cloning of the Nagios-base repository and the Nagios Configs branch will now commence.
 
+### Map each host to the profile it is a member of
+
+Run the following command:
+
+    nodeattr -r <gender> > cluster_monitoring_profile.cfg
+
+This lists the names of the hosts that files will be pushed to from the controller:
+
+Use the following command to create the mapping:
+
+    sed -i 's|\(.<host>*\)|\1:<profile>|g' cluster_monitoring_profile.cfg
+
+example:
+
+To create the mapping of nodes to the nodes.nrds.cfg
+
+   sed -i 's|\(node.*\)|\1:nodes|g'
+
+To create the mapping of infra02 to the slurmaster.nrds.cfg
+
+    sed -i 's|\(infra02\)|\1:slurmaster|g'
 
 ### Synchronizing Plugins and Checks
 
-Now, the correct content must be synced.
-
-Change directory to the installation directory.
-
-cd /opt/alces/nagios-base/install/
-
-Open the file
-
-    cluster_monitoring_profile.cfg
-
-The general format of an entry is: hostname:profile, such that hostname is the first string preceding the first . in the cluster member's FQDN and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
-
-    controller:controller
-
-While a compute node with the FQDN: node001.pri.viking.alces.network will have the entry: 
-
-    node001:nodes
-
-Save and close the file.
+### Distribute Nagios Monitors over the cluster.
 
 Run sync_all.sh
 
