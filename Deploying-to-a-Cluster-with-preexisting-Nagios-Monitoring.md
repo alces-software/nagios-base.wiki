@@ -24,7 +24,7 @@ The following is an approximate guide for the types of "profile that correspond 
 
 
 |  Monitoring Profile Name   |            System Hostname             |
-|-------------------------- -|----------------------------------------|
+|----------------------------|----------------------------------------|
 |  basic                     | admin0x, infra01, infra02              |
 |  slurmaster                | infra02                                |
 |  nodes                     | node0x, node00x, phi0x, gpu0x, hnode0x |
@@ -36,3 +36,9 @@ The following is an approximate guide for the types of "profile that correspond 
 |  mds                       | mdsX                                   |
 |  nfs                       | nfsX                                   |
 
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
