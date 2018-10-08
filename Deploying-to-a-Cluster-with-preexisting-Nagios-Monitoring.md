@@ -6,11 +6,11 @@ This guide illustrates how to deploy to a Cluster that already has Nagios plugin
 
 Clone the Nagios-Config Repository:
 
-  git clone https://github.com/alces-software/nagios-configs.git
+  git clone https://github.com/alces-software/nagios-configs.git 
 
 Checkout to the branch used for the cluster that is the deployment target.
 
-  git checkout `cluster`
+git checkout `cluster` 
 
 The active branch can be displayed using the command:
 
