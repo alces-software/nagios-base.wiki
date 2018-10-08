@@ -64,6 +64,14 @@ Then, search for this host in the Nagios Web UI and ensure that the services tha
 
 Repeat this for each profile.
 
+### Commit and Push Upstream
+
+These changes should now be commited to and pushed to the upstream branch for this repostory.
+
+    git add *
+    git commit -m "Set NRDP configuration profiles for cluster <cluster>"
+    git push origin <cluster>
+
 ## Download and Install Nagios Repos on a Cluster Controller
 
 Download the config file used by the installation script.
