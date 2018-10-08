@@ -42,6 +42,20 @@ The following is an approximate guide for the types of "profile that correspond 
 
 Each profile must be customised for the cluster.
 
+The config files are in two conceptual parts:
+
+1) Metadata
+
+The syntax of the metadata is of the form DIRECTIVE="<value>"
+
+2) Plugins 
+
+The syntax of this section is as follows:
+
+command[<service_description>]=<full path of the check> <arguments to the check>
+
+The <service_description> corresponds to the service_description field of the object that represents the host or service being monitored as defined on the server side.
+
 Open one of the config files <profile>.nrdp.cfg, then select one of the hosts that uses that type of profile. Using the table shown above, select one of the hosts in the **System Hostname** column, that corresponds to a Monitoring Profile shown in the same row, e.g. node0x uses nodes.nrds.cfg
 
 Then, search for this host in the Nagios Web UI and ensure that the services that are under monitor for this host match the entries in the `profile`.nrds.cfg.
