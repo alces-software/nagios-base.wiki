@@ -86,6 +86,10 @@ Cloning of the Nagios-base repository and the Nagios Configs branch will now com
 
 ### Map each host to the profile it is a member of
 
+Change to the install directory of the nagios-base repository clone:
+
+    cd /opt/alces/nagios-base/install
+
 Run the following command:
 
     nodeattr -n <gender> > cluster_monitoring_profile.cfg
