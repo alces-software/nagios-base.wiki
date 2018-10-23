@@ -45,6 +45,12 @@ Download the config file used by the installation script.
 
     curl -O https://raw.githubusercontent.com/alces-software/nagios-base/master/install/nagios_install.cfg
 
+On some clusters, it may be necessary to direct https traffic through a http proxy. Use the following command to do this:
+
+  export HTTPS_PROXY=http://10.78.0.10:3128; export HTTP_PROXY=$HTTPS_PROXY
+
+Then repeat the previous git clone command.
+
 Download and run the installation script.
 
     curl https://raw.githubusercontent.com/alces-software/nagios-base/master/install/install_nrds.sh | /bin/bash
