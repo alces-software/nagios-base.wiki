@@ -69,7 +69,7 @@ Open the file
 
     cluster_monitoring_profile.cfg
 
-The general format of an entry is: hostname:profile, such that hostname is the first string preceding the first . in the cluster member's FQDN and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
+The format of an entry is: hostname:profile on a single line, such that hostname is the first string preceding the first . (dot character) in the cluster member's FQDN, as obtained by the hostname -f command and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
 
     controller:controller
 
