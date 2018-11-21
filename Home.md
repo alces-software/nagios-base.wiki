@@ -83,4 +83,10 @@ Run sync_all.sh
 
     ./sync_all.sh
 
+## Storage Check Dependencies
+
+Install MegaCli
+
+    yum install MegaCli
+
 
