@@ -16,7 +16,7 @@ Red dashed lines represent rsync actions, moving Nagios files and directories fr
 
 ### Prerequisites
 
-Install free-ipmi tool:
+Install free-ipmi tool on the controller:
 
     yum --disablerepo epel -y install freeipmi
 
