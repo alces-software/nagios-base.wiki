@@ -33,6 +33,35 @@ Create Nagios Spool Directory
 
     mkdir /var/spool/nagios
 
+Add the alces-ipmi-check script to cron.hourly
+
+    vim /etc/cron.hourly/alces-ipmi-check
+
+Paste the following:
+
+#!/bin/bash
+# script to retrieve IPMI sensors output
+
+export PATH=/opt/metalware/opt/pdsh/bin:/opt/metalware/opt/genders/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
+
+`[[ ! -x /opt/metalware/opt/genders/bin/nodeattr ]] && exit 0`
+`[[ ! -d /var/spool/nagios/ipmi-check ]] && mkdir -p /var/spool/nagios/ipmi-check && chown -R nagios /var/spool/nagios/ipmi-check`
+`[[ ! -d /var/spool/nagios/ecc-check ]] && mkdir -p /var/spool/nagios/ecc-check && chown -R nagios /var/spool/nagios/ecc-check`
+
+`. /etc/profile`
+
+`for node in `nodeattr -s compute` `nodeattr -s storage` master1 master2`
+`do`
+   `ipmi-sensors -f -D LAN_2_0 -h $node.bmc > /dev/null 2>&1`
+   `ipmi-sensors -D LAN_2_0 -h $node.bmc > /var/spool/nagios/ipmi-check/$node.ipmi.out 2>&1`
+   `ipmi-sel -D LAN_2_0 -h $node.bmc 2> /dev/null > /var/spool/nagios/ecc-check/$node.ecc.out 2>&1`
+
+`done`
+
+`# remove files for login nodes`
+`rm -f /var/spool/nagios/ecc-check/login* /var/spool/nagios/ipmi-check/login*`
+
+
 ### Install Cluster Repositories
 
 Before proceeding, ensure that the Configuration for the cluster that will be monitored is correctly set. Refer to for the [nagios-config wiki](https://github.com/alces-software/nagios-configs/wiki) instructions on how to do this.
@@ -89,4 +118,10 @@ Install MegaCli
 
     yum install MegaCli
 
+# Server Side Configuration
 
+Log in to flightcenter-nagios2
+
+Change directory to the objects directory:
+
+    cd /usr/local/nagios/etc/objects
