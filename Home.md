@@ -1,8 +1,9 @@
 Welcome to the nagios-base wiki!
 
 ### Overview
+### Nagios Monitoring Topology
 
-The image illustrates the organisation of Nagios Deployment Architecture
+The image below illustrates the arrangement of key monitoring components.
 
 Purple dashed lines represent the ability to
 * pull down changes to a local git repository from github 
