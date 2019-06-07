@@ -1,9 +1,11 @@
 Welcome to the nagios-base wiki!
 
 ### Overview
+
 ### Nagios Monitoring Topology
 
 The image below illustrates the arrangement of key monitoring components.
+
 
 Purple dashed lines represent the ability to
 * pull down changes to a local git repository from github 
@@ -40,7 +42,7 @@ Add the alces-ipmi-check script to cron.hourly
 
 ### Install Cluster Repositories
 
-Before proceeding, ensure that the Configuration for the cluster that will be monitored is correctly set. Refer to for the [nagios-config wiki](https://github.com/alces-software/nagios-configs/wiki) instructions on how to do this.
+If not already installed, install the monitoring client and nagios plugin configuration files for this cluster. Refer to: [nagios-config wiki](https://github.com/alces-software/nagios-configs/wiki) instructions on how to do this.
 
 Log in to the controller.
 
@@ -74,9 +76,15 @@ Open the file
 
     cluster_monitoring_profile.cfg
 
-The format of an entry is: hostname:profile on a single line, such that hostname is the first string preceding the first . (dot character) in the cluster member's FQDN, as obtained by the hostname -f command and profile is the Nagios monitoring profile. For instance, the cluster machine with the FQDN: controller.pri.viking.alces.network that requires the controller profile, should have the following entry:
+This file is used by the synchronisation script, sync_all.sh. Given the short-hostname, (which is the substring up to and excluding the first dot character (so, in node01.pri.cluster the short-hostname is node01) and the monitoring profile, the sync script will place all configs containing a profile name as a substring, into the correct directory, on the host with the given short-hostname.
+
+    <short-hostname>:<monitoring profile>
+
+Example:
 
     controller:controller
+
+controller.
 
 While a compute node with the FQDN: node001.pri.viking.alces.network will have the entry: 
 
@@ -88,16 +96,5 @@ Run sync_all.sh
 
     ./sync_all.sh
 
-## Storage Check Dependencies
-
-Install MegaCli
-
-    yum install MegaCli
-
-# Server Side Configuration
-
-Log in to flightcenter-nagios2
-
-Change directory to the objects directory:
-
-    cd /usr/local/nagios/etc/objects
+## Deploying Checks to a New Node
+## Updating Checks on an existing Node
