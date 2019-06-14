@@ -96,7 +96,9 @@ Run sync_all.sh
 
     ./sync_all.sh
 
-## Deploying Checks to a New Node
+## Adding a New Node to Nagios Monitoring
+
+### Deploy Configs and Client to New Node
 
 Log in to the controller 
 
@@ -129,5 +131,9 @@ The monitoring profile used by a particular cluster varies from cluster to clust
 | mds                           |        mds                              |
 | nodes-with-raid               |        viz                              |
 |                               |                                         |
+
+### Adding the Host Check to the Controller
+
+The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller.
 
 ## Updating Checks on an existing Node
