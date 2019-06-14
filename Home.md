@@ -97,4 +97,37 @@ Run sync_all.sh
     ./sync_all.sh
 
 ## Deploying Checks to a New Node
+
+Log in to the controller 
+
+    ssh <controller>
+
+Change directories to the directory containing the nagios sync script.
+
+    cd /opt/alces/nagios-base/install
+
+Use a text editor, to open the file named cluster_monitoring_profile.cfg
+
+    vim cluster_monitoring_profile.cfg
+
+Enter the short hostname of the node to which checks must be deployed and the profile, that this type of node is, in the following format:
+
+    <short hostname>:<monitoring profile>
+
+The monitoring profile used by a particular cluster varies from cluster to cluster, but the following are the predominant cases:
+
+|       Monitoring Profile      |              Short Hostname             |  
+|:-----------------------------:|:---------------------------------------:|
+| basic                         |       admin, infra (except infra02)     |
+| slurmaster                    |        infra02                          |
+| node                          |        node                             |
+| controlller                   |        controller                       |
+| login                         |        login, vlogin                    |
+| masters                       |        master                           |
+| oss                           |        oss                              |
+| nfs                           |        nfs                              |
+| mds                           |        mds                              |
+| nodes-with-raid               |        viz                              |
+|                               |                                         |
+
 ## Updating Checks on an existing Node
