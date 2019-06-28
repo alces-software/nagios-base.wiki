@@ -134,6 +134,46 @@ The monitoring profile used by a particular cluster varies from cluster to clust
 
 ### Adding the Host Check to the Controller
 
-The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller.
+The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller. The custer controller will ping the target machine and report the result back to Nagios.
+
+Log in to the controller 
+
+    ssh <controller>
+
+Change to the directory containing the config files for the cluster.
+
+    cd /opt/alces/nagios-configs/
+
+Open the file named: controller.nagios-check.3min.cfg and add the new check entry into the config file. It must have the following form:
+
+    "<NODEXX>.pri.<CLUSTER>:__HOST__:/opt/nagios/nagios-plugins/<PLUGIN OR CHECK FILENAME AND ARGUMENTS>"
+
+e.g. 
+
+        "node20.pri.laplace:__HOST__:/opt/nagios/nagios-plugins/check_ping.sh -H node20 -w 200.0,40% -c 400.0,60% -p 1"
+
+
+Close and save the configuration file.
+
+Change to the directory containing the sync script.
+
+    cd /opt/alces/nagios-base/install
+
+Open the file named: cluster_monitoring_profile.cfg
+
+Ensure the following appears in the file:
+
+    machine name: monitoring profile
+
+    controller:controller
+    nodeXX:nodes
+
+Refer to the table above for guidance on which profile is correct.
+
+Close the file
+
+Run the sync script:
+
+    ./sync_all.sh
 
 ## Updating Checks on an existing Node
