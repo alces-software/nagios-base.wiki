@@ -6,7 +6,6 @@ Welcome to the nagios-base wiki!
 
 The image below illustrates the arrangement of key monitoring components.
 
-
 Purple dashed lines represent the ability to
 * pull down changes to a local git repository from github 
 * push changes to a github repository from a local repo installed in a controller.
@@ -100,9 +99,7 @@ Run sync_all.sh
 
 Configuration is required on the server (which receives the passively sent data from the nodes), so the data is presented appropriately, and on the clients. (which are the machines in the clusters which collect and send the data).
 
-#### Cluster Side Configuration
-
-The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller. The custer controller will ping the target machine and report the result back to Nagios.
+### Cluster Side Configuration
 
 ### Deploy Configs and Client to New Node
 
@@ -139,6 +136,8 @@ The monitoring profile used by a particular cluster varies from cluster to clust
 |                               |                                         |
 
 ### Adding the Host Check to the Controller
+
+The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller. The custer controller will ping the target machine and report the result back to Nagios.
 
 Change to the directory containing the config files for the cluster.
 
