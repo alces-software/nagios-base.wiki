@@ -96,7 +96,7 @@ Run sync_all.sh
 
     ./sync_all.sh
 
-## Adding a New Node to Nagios Monitoring
+## Adding a single Node to Nagios Monitoring
 
 ### Deploy Configs and Client to New Node
 
@@ -134,17 +134,15 @@ The monitoring profile used by a particular cluster varies from cluster to clust
 
 ### Adding the Host Check to the Controller
 
+#### Cluster Side Configuration
+
 The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller. The custer controller will ping the target machine and report the result back to Nagios.
-
-Log in to the controller 
-
-    ssh <controller>
 
 Change to the directory containing the config files for the cluster.
 
     cd /opt/alces/nagios-configs/
 
-Open the file named: controller.nagios-check.3min.cfg and add the new check entry into the config file. It must have the following form:
+Open the file named: **controller.nagios-check.3min.cfg** and add the new check entry into the config file. It must have the following form:
 
     "<NODEXX>.pri.<CLUSTER>:__HOST__:/opt/nagios/nagios-plugins/<PLUGIN OR CHECK FILENAME AND ARGUMENTS>"
 
@@ -175,5 +173,43 @@ Close the file
 Run the sync script:
 
     ./sync_all.sh
+
+Check data is now going to be sent to the Nagios Server for presentation, alerting and notification.
+
+#### Nagios Server Side Configuration
+
+Once connected to the VPN, login to the nagios2 flight-center
+
+    ssh nagios2
+
+Change to the following directory, replacing the <cluster> placeholder with the name of the cluster that has a new machine to be monitored.
+
+    cd /usr/local/nagios/etc/objects/<cluster>/hosts
+
+Copy a template, to create a new object definition file for the new machine, substituting the name of the node and cluster, for <host> and <cluster> in the argument given in bold as shown below.
+
+    cp <host-type>-template.pri.<cluster>.cfg **<host>.pri.<cluster>.cfg**
+
+Run the following command, which substitutes the name of the node for placeholder values in the template.
+
+    sed -i 's|<hosttype-type>|<host>|g' <host>.pri.<cluster>.cfg
+
+Run the Nagios config file sanity checker, which outputs warnings if there are any config syntax errors, 
+
+    /usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg
+
+Restart Nagios
+
+    systemctl restart nagios
+
+Verification:
+
+Check:
+
+* The expected monitored objects are presented in the Nagios Web UI
+
+    https://flightcenter-nagios2.flightcenter.alces-flight.com/nagios/
+
+Alerts and Notifications are sent to the #support-alerts channel on Slack.
 
 ## Updating Checks on an existing Node
