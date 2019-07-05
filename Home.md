@@ -177,7 +177,7 @@ Run the sync script:
 
 Check data is now going to be sent to the Nagios Server for presentation, alerting and notification.
 
-#### Nagios Server Side Configuration
+### Nagios Server Side Configuration
 
 Once connected to the VPN, login to the nagios2 flight-center
 
