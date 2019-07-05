@@ -163,7 +163,7 @@ Open the file named: cluster_monitoring_profile.cfg
 
 Ensure the following appears in the file:
 
-    machine name: monitoring profile
+machine name: monitoring profile
 
     controller:controller
     nodeXX:nodes
