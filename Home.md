@@ -115,29 +115,29 @@ Use a text editor, to open the file named cluster_monitoring_profile.cfg
 
     vim cluster_monitoring_profile.cfg
 
-Enter the short hostname of the node to which checks must be deployed and the profile, that this type of node is, in the following format:
+Enter the short hostname of the node to which checks must be deployed to and the monitoring profile, that this type of node is, in the following format:
 
     <short hostname>:<monitoring profile>
 
 The monitoring profile used by a particular cluster varies from cluster to cluster, but the following are the predominant cases:
 
-|       Monitoring Profile      |              Short Hostname             |  
-|:-----------------------------:|:---------------------------------------:|
-| basic                         |       admin, infra (except infra02)     |
-| slurmaster                    |        infra02                          |
-| node                          |        node                             |
-| controlller                   |        controller                       |
-| login                         |        login, vlogin                    |
-| masters                       |        master                           |
-| oss                           |        oss                              |
-| nfs                           |        nfs                              |
-| mds                           |        mds                              |
-| nodes-with-raid               |        viz                              |
-|                               |                                         |
+|              Short Hostname             |         Monitoring Profile       |
+|:---------------------------------------:|:--------------------------------:|
+|        admin, infra (except infra02)    |           basic                  |              
+|        infra02                          |           slurmaster             |       
+|        node                             |           nodes                  |        
+|         controller                      |           controlller            |      
+|        login, vlogin                    |           login                  |       
+|        master                           |           masters                |       
+|        oss                              |           oss                    |       
+|        nfs                              |           nfs                    |       
+|        mds                              |           mds                    |       
+|        viz                              |           nodes-with-raid        |       
+|                                         |                                  |
 
 ### Adding the Host Check to the Controller
 
-The checks deployed to each machine are service checks. Each node also has an associated host check. This check is not deployed to the target node, but instead the cluster controller. The custer controller will ping the target machine and report the result back to Nagios.
+The checks deployed to each machine are service checks. Each node also has a host check. This check is not deployed to the target node, but instead the cluster controller. The cluster controller will ping the target machine and report the result back to Nagios.
 
 Change to the directory containing the config files for the cluster.
 
