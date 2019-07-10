@@ -183,7 +183,7 @@ Once connected to the VPN, login to the nagios2 flight-center
 
     ssh nagios2
 
-Change to the following directory, replacing the <cluster> placeholder with the name of the cluster that has a new machine to be monitored.
+Change to the following directory, replacing the `<cluster>` placeholder with the name of the cluster that has a new machine to be monitored.
 
     cd /usr/local/nagios/etc/objects/<cluster>/hosts
 
