@@ -175,7 +175,7 @@ Run the sync script:
 
     ./sync_all.sh
 
-Check data is now going to be sent to the Nagios Server for presentation, alerting and notification.
+Check data is now going to be sent to the Nagios Server for presentation, alerting and notifications.
 
 ### Nagios Server Side Configuration
 
