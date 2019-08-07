@@ -92,6 +92,50 @@ Run sync_all.sh
 
     ./sync_all.sh
 
+# Server Side Configuration
+
+Create the directory and subdirectories for the new cluster.
+
+    cd /usr/local/nagios/etc/objects
+    mkdir -p <cluster>/templates
+    mkdir -p <cluster>/hosts
+
+Copy the generic hostgroup file to the <cluster> directory.
+
+    cp generic-cluster/CLUSTER-hostgroup.cfg <cluster>/<cluster>-hostgroup.cfg
+    
+Substitute the name of the cluster, for the generic placeholder in the config file
+
+     sed -i 's|CLUSTER|<cluster>|g' <cluster>-hostgroup.cfg
+
+Copy the template configs from the generic-cluster folder to the templates folder of the new cluster:
+
+    cp generic-cluster/hosts/* <cluster>/templates
+
+Rename each of the generic template files accordingly.
+
+Update the contents of each generic file to reflect the new cluster:
+
+    find . -name "*.cfg" -exec sed -i 's|CLUSTER|<cluster>|g'  {} \;
+
+The templates for this cluster are now set.
+
+Create the VPN Object
+
+    cd flightcenter-vpn
+
+Obtain the IP address of the VPN endpoint on the new cluster:
+
+    ping <cluster>
+
+Copy one of the flightcenter-vpn object configuratons:
+
+    cp <existing vpn object> <cluster>-vpn.cfg
+
+Update the content
+
+Restart Nagios
+
 ## Adding a single Node to Nagios Monitoring
 
 Configuration is required on the server (which receives the passively sent data from the nodes), so the data is presented appropriately, and on the clients. (which are the machines in the clusters which collect and send the data).
@@ -103,6 +147,7 @@ Configuration is required on the server (which receives the passively sent data 
 Log in to the controller 
 
     ssh <controller>
+
 
 Change directories to the directory containing the nagios sync script.
 
