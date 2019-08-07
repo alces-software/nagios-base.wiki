@@ -24,12 +24,9 @@ Install free-ipmi tool on the controller:
 
 Enter username and password:
 
-    vim /etc/freeipmi/freeipmi.conf
+    sed -i 's|# \(username\) myusername|\1 <username>|g' /etc/freeipmi/freeipmi.conf
+    sed -i 's|# \(password\) mypassword|\1 <password>|g' /etc/freeipmi/freeipmi.conf
 
-Add to the config file:
-
-    username <username>
-    password <password>
 
 Create Nagios Spool Directory
 
