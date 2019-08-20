@@ -242,16 +242,21 @@ e.g.
 
     cp templates/node.pri.rscfd1.cfg cluster/node001.pri.rscfd1.cfg
 
-Run the following command, which substitutes the name of the node for placeholder values in the template.
-
+Run the following command, which substitutes the name of the node in for tbe placeholder values in the template.
 
     cd cluster/
-    sed -i 's|<hosttype-type>|<host>|g' <host>.pri.<cluster>.cfg
+    sed -i 's|<hosttype-type>.pri.CLUSTER|<host>.pri.<cluster>|g' <host>.pri.<cluster>.cfg
 
 e.g 
 
     cd cluster/
     sed -i 's|node|node001|g' node001.pri.rscfd1.cfg
+
+
+Add the new node to the hostgroup object file
+
+    sed 's|\(members.*\)|\1 <host>.pri<cluster>|g', <cluster>-hostgroup.cfg
+
 
 Run the Nagios config file sanity checker, which outputs warnings if there are any config syntax errors, 
 
