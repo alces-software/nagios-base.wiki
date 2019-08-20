@@ -177,6 +177,20 @@ The monitoring profile used by a particular cluster varies from cluster to clust
 |        viz                              |           nodes-with-raid        |       
 |                                         |                                  |
 
+
+# Abstract of Adding a Node to Nagios
+
+### Cluster (Nagios "Client" side)
+
+1. Deploy client scripts and configs to the machine to be monitored.
+2. Append the controller's config with the new machines details (for host checking)
+
+#### Flight Center Network (Nagios "Server" side)
+
+1. Add new object definition configuration file for the new host.
+2. Add new object to the hostgroup for the cluster.
+
+
 ### Adding the Host Check to the Controller
 
 The checks deployed to each machine are service checks. Each node also has a host check. This check is not deployed to the target node, but instead the cluster controller. The cluster controller will ping the target machine and report the result back to Nagios.
