@@ -227,15 +227,31 @@ Once connected to the VPN, login to the nagios2 flight-center
 
 Change to the following directory, replacing the `<cluster>` placeholder with the name of the cluster that has a new machine to be monitored.
 
-    cd /usr/local/nagios/etc/objects/<cluster>/hosts
+    cd /usr/local/nagios/etc/objects/<cluster>/
+
+This directory contains:
+
+* **templates** directory - contains templates for objects specific to this cluster.
+* **cluster** directory - contains the object definition files for this cluster, including the hostgroup defintion.
 
 Copy a template, to create a new object definition file for the new machine, substituting the name of the node and cluster, for <host> and <cluster> in the argument given in bold as shown below.
 
-    cp <host-type>-template.pri.<cluster>.cfg **<host>.pri.<cluster>.cfg**
+    cp templates/<host-type>.pri.<cluster>.cfg cluster/**<node-name>.pri.<cluster>.cfg**
+
+e.g. 
+
+    cp templates/node.pri.rscfd1.cfg cluster/node001.pri.rscfd1.cfg
 
 Run the following command, which substitutes the name of the node for placeholder values in the template.
 
+
+    cd cluster/
     sed -i 's|<hosttype-type>|<host>|g' <host>.pri.<cluster>.cfg
+
+e.g 
+
+    cd cluster/
+    sed -i 's|node|node001|g' node001.pri.rscfd1.cfg
 
 Run the Nagios config file sanity checker, which outputs warnings if there are any config syntax errors, 
 
