@@ -236,7 +236,7 @@ This directory contains:
 
 Copy a template, to create a new object definition file for the new machine, substituting the name of the node and cluster, for <host> and <cluster> in the argument given in bold as shown below.
 
-    cp templates/<host-type>.pri.<cluster>.cfg cluster/**<node-name>.pri.<cluster>.cfg**
+    cp templates/<host-type>.pri.<cluster>.cfg cluster/<node-name>.pri.<cluster>.cfg
 
 e.g. 
 
